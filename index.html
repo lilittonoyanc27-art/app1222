@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Գոռ vs Գայանե — Իսպաներենի ժամանակներ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero__badge">🇪🇸 Իսպաներեն խաղ-մրցույթ</div>
+      <h1>Գոռ vs Գայանե</h1>
+      <p>Սովորում ենք <b>Presente</b>, <b>Pretérito Perfecto</b> և <b>Pretérito Imperfecto</b>՝ հետաքրքիր մրցույթի ձևով։</p>
+    </header>
+
+    <section id="startScreen" class="card start-card">
+      <h2>Ընտրիր խաղի կարգավորումները</h2>
+      <div class="settings">
+        <label>
+          Խաղացող 1
+          <input id="playerOneName" value="Գոռ" />
+        </label>
+        <label>
+          Խաղացող 2
+          <input id="playerTwoName" value="Գայանե" />
+        </label>
+        <label>
+          Թեմա
+          <select id="topicSelect">
+            <option value="mixed">Խառը՝ բոլոր ժամանակները</option>
+            <option value="presente">Presente — ներկա ժամանակ</option>
+            <option value="perfecto">Pretérito Perfecto — արել եմ</option>
+            <option value="imperfecto">Pretérito Imperfecto — անում էի</option>
+          </select>
+        </label>
+        <label>
+          Հարցերի քանակ
+          <select id="roundCount">
+            <option value="8">8 հարց</option>
+            <option value="12" selected>12 հարց</option>
+            <option value="16">16 հարց</option>
+          </select>
+        </label>
+      </div>
+      <button id="startBtn" class="primary-btn">Սկսել մրցույթը</button>
+    </section>
+
+    <section id="gameScreen" class="game hidden">
+      <div class="scoreboard card">
+        <div class="player" id="playerOneBox">
+          <div class="avatar gor">Գ</div>
+          <div>
+            <h3 id="playerOneTitle">Գոռ</h3>
+            <p><span id="playerOneScore">0</span> միավոր</p>
+          </div>
+        </div>
+        <div class="round-info">
+          <span id="roundLabel">Հարց 1 / 12</span>
+          <div class="track">
+            <div id="progressBar" class="track__fill"></div>
+          </div>
+        </div>
+        <div class="player" id="playerTwoBox">
+          <div class="avatar gayane">Գ</div>
+          <div>
+            <h3 id="playerTwoTitle">Գայանե</h3>
+            <p><span id="playerTwoScore">0</span> միավոր</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card question-card">
+        <div class="turn-pill" id="turnPill">Հերթը՝ Գոռ</div>
+        <div class="topic-pill" id="topicPill">Presente</div>
+        <h2 id="questionText"></h2>
+        <p id="armenianHint" class="hint"></p>
+        <div id="answers" class="answers"></div>
+        <div id="feedback" class="feedback hidden"></div>
+        <button id="nextBtn" class="primary-btn hidden">Հաջորդ հարցը</button>
+      </div>
+    </section>
+
+    <section id="endScreen" class="card end-card hidden">
+      <h2 id="winnerTitle"></h2>
+      <p id="winnerText"></p>
+      <div class="final-score">
+        <div><b id="finalOneName">Գոռ</b><span id="finalOneScore">0</span></div>
+        <div><b id="finalTwoName">Գայանե</b><span id="finalTwoScore">0</span></div>
+      </div>
+      <button id="restartBtn" class="primary-btn">Խաղալ նորից</button>
+    </section>
+
+    <section class="card theory-card">
+      <h2>Փոքրիկ հիշեցում</h2>
+      <div class="theory-grid">
+        <div>
+          <h3>Presente</h3>
+          <p><b>hablo</b> — ես խոսում եմ</p>
+          <p>Օգտագործում ենք հիմա կամ սովորաբար կատարվող գործողության համար։</p>
+        </div>
+        <div>
+          <h3>Pretérito Perfecto</h3>
+          <p><b>he hablado</b> — ես խոսել եմ</p>
+          <p>Կազմվում է՝ <b>haber + participio</b>։ Կապ ունի ներկայի հետ։</p>
+        </div>
+        <div>
+          <h3>Pretérito Imperfecto</h3>
+          <p><b>hablaba</b> — ես խոսում էի</p>
+          <p>Սովորություն, նկարագրություն կամ ֆոն անցյալում։</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
